@@ -218,8 +218,13 @@ ${sel(' button[aria-label]:hover::after')}{
   content: attr(aria-label);
   position: absolute;
   left: 0;
-  bottom: calc(100% + 6px);
-  z-index: 60;
+  /* The panel list is the first row of the scrolling region, whose
+     overflow: hidden auto clips anything that pops above it. Open the
+     badge downward instead, where the list has room, and keep it above
+     the session rows it overlaps. */
+  top: calc(100% + 6px);
+  bottom: auto;
+  z-index: 100;
   padding: 4px 8px;
   border-radius: 6px;
   border: 1px solid var(--dsw-alias-border-l2, #e2e4e8);
@@ -237,6 +242,18 @@ ${sel(' button[aria-label]:hover::after')}{
 
 [class*="panelRow"][aria-label]:hover::after{
   opacity: 1;
+}
+
+/* Rails keep the shipped Tooltip (it is disabled only while the sidebar is
+   wide), so the CSS badge would double it there. */
+[class*="_collapsed"] [class*="panelRow"][aria-label]::after{
+  content: none !important;
+}
+
+/* The wide-mode unpin button sits inside the row; in a 36px tile it would
+   cover the glyph and swallow the hover that shows the entry name. */
+[class*="panelUnpin"]{
+  display: none !important;
 }
 
 /* Collapsed rail: keep the shipped one-icon-per-line spacing. */
