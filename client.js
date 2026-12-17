@@ -190,6 +190,14 @@ ${sel(' button[aria-label]:hover::after')}{
   display: none !important;
 }
 
+/* Newer sidebars render a trailing-content slot in every panel row. It keeps
+   a minimum width (31px) even while empty, which squeezes the icon out of the
+   tile's centre and makes the row widths uneven. The icon row has no room for
+   it, so drop it in both the wide and the collapsed layouts. */
+[class*="panelRow"] [class*="panelTrailing"]{
+  display: none !important;
+}
+
 [class*="panelRow"] [class*="panelGlyph"] svg{
   width: var(--sir-icon, 18px) !important;
   height: var(--sir-icon, 18px) !important;
@@ -863,6 +871,7 @@ ${sel('[data-sir-off="1"]')},
             gap: '12px',
             minWidth: 0,
             padding: '6px 0',
+            borderBottom: '1px solid var(--dsw-alias-border-l2, #e2e4e8)',
           },
         },
         h(
